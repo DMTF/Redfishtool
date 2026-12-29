@@ -1249,11 +1249,11 @@ class RfTransport():
         resourceOdataType=resource["@odata.type"]
     
         #the odataType format is:  <namespace>.<version>.<type>   where version may have periods in it 
-        odataTypeMatch = re.compile('^#([a-zA-Z0-9]*)\.([a-zA-Z0-9\._]*)\.([a-zA-Z0-9]*)$')  
+        odataTypeMatch = re.compile(r'^#([a-zA-Z0-9]*)\.([a-zA-Z0-9\._]*)\.([a-zA-Z0-9]*)$')  
         resourceMatch = re.match(odataTypeMatch, resourceOdataType)
         if(resourceMatch is None):
             # try with no version component
-            odataTypeMatch = re.compile('^#([a-zA-Z0-9]*)\.([a-zA-Z0-9]*)$')
+            odataTypeMatch = re.compile(r'^#([a-zA-Z0-9]*)\.([a-zA-Z0-9]*)$')
             resourceMatch = re.match(odataTypeMatch, resourceOdataType)
             if (resourceMatch is None):
                 rft.printErr("Transport:parseOdataType: Error parsing @odata.type")
