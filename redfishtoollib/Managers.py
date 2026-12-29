@@ -379,7 +379,7 @@ class RfManagersOperations():
             rft.printErr("   <dateTimeString> in form: \"YYYY-MM-DDThh:mm:ss[+/-]hh:ss\"")
             return(8,None,False,None)
         else: #we have an arg[1]
-            datePattern="(^[2][0]\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[-+][0-1][0-9]:[0-5][0-9]$)"   #  YYYY-MM-DDTHH:mm:ss[+/-]hh:ss
+            datePattern=r"(^[2][0]\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[-+][0-1][0-9]:[0-5][0-9]$)"   #  YYYY-MM-DDTHH:mm:ss[+/-]hh:ss
             dateMatch=re.search(datePattern,sc.args[1])  # sc.args[1]=<dateTimeString>
             if( dateMatch ):
                 dateTimeString=(sc.args[1])  # keep it a string
